@@ -1,0 +1,28 @@
+{
+  "name": "frame-craft",
+  "version": "0.2.0",
+  "private": true,
+  "description": "FrameCraft 本地视频制作工作区",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "uv run --frozen python -B scripts/framecraft.py setup",
+    "doctor": "uv run --frozen python -B scripts/framecraft.py doctor",
+    "build": "uv run --frozen python -B scripts/framecraft.py build",
+    "check": "uv run --frozen python -B scripts/framecraft.py check",
+    "render": "uv run --frozen python -B scripts/framecraft.py render",
+    "preview": "uv run --frozen python -B scripts/framecraft.py preview",
+    "test": "uv run --frozen python -B scripts/test.py",
+    "list": "uv run --frozen python -B scripts/framecraft.py list",
+    "new": "uv run --frozen python -B scripts/framecraft.py new",
+    "verify": "uv run --frozen python -B scripts/framecraft.py verify",
+    "package": "uv run --frozen python -B scripts/framecraft.py package",
+    "toolkits": "uv run --frozen python -B scripts/framecraft.py toolkits",
+    "public:check": "uv run --frozen python -B scripts/check_public.py"
+  },
+  "dependencies": {
+    "hyperframes": "0.8.170"
+  },
+  "license": "MIT"
+}

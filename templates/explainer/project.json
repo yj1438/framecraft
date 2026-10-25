@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "new-video",
+  "title": "新视频",
+  "renderer": "hyperframes",
+  "toolkits": [
+    "hyperframes"
+  ],
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "build_hook": "build.py",
+  "entry": "index.html",
+  "outputs": {
+    "video": "out/new-video.mp4",
+    "captions": "out/captions.srt"
+  }
+}

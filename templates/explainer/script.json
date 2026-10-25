@@ -1,0 +1,19 @@
+{
+  "title": "新视频",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+3%",
+  "pitch": "+0Hz",
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "lead": 0.6,
+  "gap": 0.22,
+  "tail": 1.0,
+  "narration": true,
+  "scene_duration": 3,
+  "lines": [
+    "一个具体的问题。",
+    "一个看得见的变化。",
+    "一个清楚的结论。"
+  ]
+}

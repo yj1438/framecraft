@@ -1,0 +1,18 @@
+[submodule "toolkits/hyperframes"]
+	path = toolkits/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+[submodule "toolkits/huashu-art-motion"]
+	path = toolkits/huashu-art-motion
+	url = https://github.com/alchaincyf/huashu-art-motion.git
+[submodule "toolkits/lemo-opuscar"]
+	path = toolkits/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git
+[submodule "toolkits/animate"]
+	path = toolkits/animate
+	url = https://github.com/cth9191/animate.git
+[submodule "toolkits/opus-video-skills"]
+	path = toolkits/opus-video-skills
+	url = https://github.com/tuzhechen2005/opus-video-skills.git
+[submodule "toolkits/xilo-opus-video"]
+	path = toolkits/xilo-opus-video
+	url = https://github.com/Kianzzz/xilo-opus-video.git

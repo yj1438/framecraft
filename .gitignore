@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+.env
+.env.*
+!.env.example
+# Personal productions stay local; publish selected examples through reviewed templates.
+videos/
+# Local integration-test reports and screenshots are not source.
+docs/evidence/*.local.*

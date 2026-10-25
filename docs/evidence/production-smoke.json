@@ -1,0 +1,44 @@
+{
+  "output": "out/template-smoke.mp4",
+  "duration": 5.8,
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_channels": 2,
+  "full_decode": "passed",
+  "human_listening": "not performed",
+  "visual_review": "contact sheet generated; review separately",
+  "check": "passed",
+  "test": "portrait template, four lines, no online narration",
+  "delivery_prepared": true,
+  "delivery_files": [
+    "captions.srt",
+    "cover-16x9.png",
+    "cover-4x3.png",
+    "description.txt",
+    "script.txt",
+    "template-smoke.mp4",
+    "title.txt"
+  ],
+  "cover_design": "solid-color test fixtures; not visually reviewed",
+  "browser_check": {
+    "ok": true,
+    "browserSkipped": false
+  },
+  "motion_check": "not enabled",
+  "production_code_sha256": {
+    "src/framecraft/__init__.py": "72abc6b153043511ba21be8662309eefd38cd6d3bf8178cbd673e2f60bd5c567",
+    "src/framecraft/audio.py": "5de4943c4db99fb43471ae7a0432c44e88f6400a32c26f7ab8b82a200251fc39",
+    "src/framecraft/cli.py": "eecaca359924a2105b597c1ca87da0a0bd139da4c5aaaed5b404c1d4cfecafd9",
+    "src/framecraft/composition.py": "017b91f5d47dfe97b0ec153b46b93229261ebd2d2536c0c535712f9fb18c231a",
+    "src/framecraft/environment.py": "ca871cebd39dd58e6dee7f847e60f2f89efd8c7a78305d3177f1b4d147352860",
+    "src/framecraft/pipeline.py": "2e0a577a6f5a1c4b72d83b8a6b10121a177e7a71307fa7b2192fa6dcda1e729a",
+    "src/framecraft/project.py": "522653b8f0742b1f9de6e729e7bc3f45b3e6a3ddaf7a672d5d67f00ae450d16f",
+    "src/framecraft/toolkits.py": "d9471ca7594d7c54b07cae71e51baf4c2c76e0ae10603e62877557f197109c75"
+  },
+  "package_lock_sha256": "c146e1bfab492aee6fc2e8d87ae73c61839b28098cbcda9cfdb1e73bdb000c52",
+  "uv_lock_sha256": "2a33d577ad7ab95d2375ab464997661110d9d9ce994c0a8523201851b96501b5",
+  "tested_at": "2026-10-25T09:07:57.459850+00:00"
+}

@@ -1,0 +1,43 @@
+# 视频工程契约
+
+工程路径为 `videos/<slug>/`。slug 使用小写字母、数字和连字符，禁止路径穿越、Windows 保留名称或覆盖已有工程。
+
+`project.json` 的 schema_version 当前为1：
+
+```json
+{
+  "schema_version": 1,
+  "id": "product-intro",
+  "title": "产品介绍",
+  "renderer": "hyperframes",
+  "toolkits": ["hyperframes"],
+  "profile": {"width": 1280, "height": 720, "fps": 24},
+  "build_hook": "build.py",
+  "entry": "index.html",
+  "outputs": {"video": "out/product-intro.mp4", "captions": "out/captions.srt"}
+}
+```
+
+| 文件/目录 | 性质 |
+|---|---|
+| `README.md` | 工程入口说明 |
+| `docs/` | 制作文档：创建日期+小写英文命名（如 `2026-10-25-brief.md`）；常见有 brief/plan/design/storyboard/review |
+| `script.json` | 文稿、声音参数、留白；与 project profile 保持一致 |
+| `build.py`、场景代码、HTML模板、手写spec | 可编辑实现 |
+| `assets/` | 工程自带字体、录音、音轨、专项片段及来源许可 |
+| `timeline.json`、`index.html`、`*.generated.json` | 可再生成，不作为主要编辑入口 |
+| `out/` | 只放7个直接交付文件：MP4、script.txt、captions.srt、title.txt、description.txt、4:3与16:9封面 |
+| `qa/` | check、元数据、解码、抽帧、响度、production.json |
+| `.cache/` | raw/pending视频等中间文件，不参与交付 |
+
+本节工程文件名相对于当前视频工程。`npm run new` 将brief落位为工程 `docs/<创建日期>-brief.md`。最终文件名及验收标准见 `.agents/skills/framecraft-video/SKILL.md`；`package` 保留命令名，行为是验证并整理交付文件，不生成ZIP。
+
+标题、简介和双封面直接维护在out，不设publishing目录或current.json，不在别处另存一份最终素材。历史版本由Git保留；提示词、工具、来源及必要的生成原图记录在qa，常用记录文件为可选的 `qa/publication.json`。
+
+`title.txt`、`description.txt` 必须为非空UTF-8文本，默认最多20/100个Unicode字符（含空格、数字、标点；忽略文件首尾空白）。用户明确要求其他字数时，可在 `qa/publication.json` 写入 `{"limits":{"title":30,"introduction":150}}`。
+
+`package` 直接检查out中的文案与两张PNG/JPEG/WebP封面；每个比例必须且只能有一个文件，文件名为cover-4x3或cover-16x9加实际扩展名，真实尺寸须精确符合比例。成功后由script.json导出script.txt，并在 `qa/delivery.json` 记录7个文件的SHA-256和文案字符数；不复制另一套发布文件。只改标题、简介或封面后重新运行package即可，前提是生产记录仍有效。字幕哈希单独记录，渲染后改动字幕会拒绝交付。out中若仍有raw、ZIP或其他多余文件，会明确报错。
+
+build hook 是受信任的本地 Python 文件，接受 `--offline`，在工程目录运行，并继承项目 src/Python 环境。它必须生成 timeline.json、entry、所需媒体和字幕；时间轴包含 duration、fps、cues，每条 cue 包含 text/start/end。
+
+路径字段必须位于工程内，不能逃逸到其他工程。共享 HTML 资源若需要引用仓库内部其他位置，检查阶段仍会限制在仓库内；交付前应使素材随工程保存。

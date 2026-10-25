@@ -1,0 +1,51 @@
+{
+  "hyperframes": {
+    "url": "https://github.com/heygen-com/hyperframes.git",
+    "entrypoints": [
+      "skills/hyperframes/SKILL.md"
+    ],
+    "role": "composition",
+    "validation": "npm renderer and native template validated on Windows"
+  },
+  "huashu-art-motion": {
+    "url": "https://github.com/alchaincyf/huashu-art-motion.git",
+    "entrypoints": [
+      "SKILL.md"
+    ],
+    "role": "specialized-animation",
+    "validation": "historical whiteboard integration; no bundled film; validate for each new production"
+  },
+  "lemo-opuscar": {
+    "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+    "entrypoints": [
+      "plugin/skills/lemo-opuscar/SKILL.md"
+    ],
+    "role": "styled-film",
+    "validation": "source reviewed; production not tested"
+  },
+  "animate": {
+    "url": "https://github.com/cth9191/animate.git",
+    "entrypoints": [
+      "plugins/animate/skills/animate/SKILL.md"
+    ],
+    "role": "storyboard-animation",
+    "validation": "source reviewed; production not tested"
+  },
+  "opus-video-skills": {
+    "url": "https://github.com/tuzhechen2005/opus-video-skills.git",
+    "entrypoints": [
+      "skills/painted-animation/SKILL.md",
+      "skills/kinetic-reel/SKILL.md"
+    ],
+    "role": "watercolor-and-kinetic",
+    "validation": "source reviewed; production not tested"
+  },
+  "xilo-opus-video": {
+    "url": "https://github.com/Kianzzz/xilo-opus-video.git",
+    "entrypoints": [
+      "skills/xilo-opus-video/SKILL.md"
+    ],
+    "role": "creative-planning",
+    "validation": "source reviewed; production not tested"
+  }
+}

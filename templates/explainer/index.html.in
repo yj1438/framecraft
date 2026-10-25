@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>FrameCraft</title>
+<style>
+@font-face{font-family:WenKai;src:url('assets/wenkai.woff')}
+@font-face{font-family:NotoSC;src:url('assets/noto-sc.woff');font-weight:700}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#F3EDE2}
+#root{position:relative;width:100%;height:100%;overflow:hidden;color:#1B1A17}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#title{position:absolute;left:8%;right:8%;top:10%;font-family:NotoSC;font-size:clamp(24px,4.5vw,66px);line-height:1.4;margin:0}
+#line{position:absolute;left:9%;right:9%;top:35%;font-family:WenKai;font-size:clamp(30px,5.5vw,78px);line-height:1.55;overflow-wrap:anywhere}
+#caption{position:absolute;left:8%;right:8%;bottom:7%;padding:1.5%;font-family:NotoSC;font-size:clamp(18px,2.3vw,30px);line-height:1.5;text-align:center;color:#FBF8F2;background:#1B1A17;border-radius:10px}
+</style></head><body>
+<div id="root" data-composition-id="explainer" data-width="__WIDTH__" data-height="__HEIGHT__" data-fps="__FPS__" data-duration="__DURATION__" data-no-timeline>
+<canvas id="scene" class="clip" width="__WIDTH__" height="__HEIGHT__" data-start="0" data-duration="__DURATION__" data-no-timeline data-layout-allow-overflow></canvas>
+<h1 id="title"></h1><div id="line"></div><div id="caption"></div>
+<audio id="narration" src="assets/narration.wav" data-start="0" data-duration="__DURATION__" data-track-index="1" data-volume="1"></audio>
+<audio id="music" src="assets/music-bed.wav" data-start="0" data-duration="__DURATION__" data-track-index="2" data-volume="0.34"></audio>
+</div><script>const TL=__TIMELINE__;</script><script src="scene.js"></script></body></html>

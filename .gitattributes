@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+.gitmodules text eol=lf
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.woff binary
+*.png binary
+*.jpg binary

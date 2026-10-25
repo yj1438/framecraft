@@ -4,6 +4,8 @@
 
 ## 开始制作
 
+同时维护公开框架与个人作品时，日常视频在codex/personal对应的工作区继续，通用代码和制作方法在main维护；先用git worktree list确认位置。main向个人分支只同步经审查的通用增量提交，具体步骤见 `docs/PUBLISHING.md`，不合并独立的初始化根提交。
+
 1. 明确主题、受众、核心内容、画幅、时长、声音和发布渠道；单独做方案或局部修改时按用户范围执行。
 2. 新片运行 `npm run new -- --video product-intro --title "产品介绍"`；已有视频先读该工程README，继续工作再读 `docs/requirements/todo.md`，不重新创建工程。新片brief自动保存到工程的 `docs/<创建日期>-brief.md`。
 3. 按 `docs/TOOLKITS.md` 选择一个整片总控，再按需选择专项工具；`project.json` 显式记录所用工具。工程配置与目录契约见 `docs/PROJECTS.md`。

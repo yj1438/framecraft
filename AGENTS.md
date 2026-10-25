@@ -40,6 +40,8 @@
 
 main维护可公开的通用框架，个人视频在本地videos中继续并默认忽略。新工程由模板生成，不复制作者作品作为运行前提。公开范围和分支操作见 `docs/PUBLISHING.md`。六个三方项目按需初始化并直接使用toolkits下的Git submodule，不建立另一套源码缓存，不全局安装六个skill；基础渲染使用锁定的HyperFrames npm包，源码子模块按需读取。由当前任务选整片总控和专项工具，不把六套流程同时套进一支片。
 
+有个人生产分支时，日常视频在codex/personal对应worktree制作并提交；通用改进在main形成独立增量。main到个人分支使用经审查的cherry-pick -x，不整体合并独立根提交，不覆盖个人忽略规则、默认工程或视频。混合个人素材的提交不得搬入main。同步步骤、冲突处理和验证见 `docs/PUBLISHING.md`。
+
 src/framecraft 是自有生产能力；scripts 只放入口及显式测试；videos/<slug> 是独立工程。新片优先用 npm run new 创建，project.json 明确工具、画幅、build_hook、entry 和 outputs。共享代码不应依赖任何单一视频工程的专属结构。
 
 输入和实现放在文稿/spec/场景/模板或 build hook 中；timeline、index、generated spec、字幕是派生结果，持久修改不要只改派生文件。素材和许可随工程保留。

@@ -67,3 +67,5 @@ src/framecraft 是自有生产能力；scripts 只放入口及显式测试；vid
 技术检查、视觉审片、完整观看和试听分别报告；没听过不能写已试听，未启用的 motion 检查不能写通过。production.json 记录实际工具提交、输入及依赖哈希。最终 MP4 只在候选输出验证后替换。
 
 公开分支提交前运行npm test与npm run public:check。不得将个人分支、原始对话、旧归档或个人视频加入main；不自动配置远程或推送。自有代码与文档采用MIT，上游和字体沿用各自许可。
+
+共享框架以scripts/check_framework.py中的SHARED_PATHS为范围。个人配置与作品可不同，生产实现不可无说明地分叉；同步完成必须运行npm run framework:check -- --against main，通过后才宣称对齐。个人侧出现的通用增强应提炼回main并补回归。

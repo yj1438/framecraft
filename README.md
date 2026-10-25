@@ -9,6 +9,8 @@
 系统需要 Git、Node.js 22+、uv、Python 3.12、FFmpeg/ffprobe。
 
 ```powershell
+git clone --branch main https://github.com/yj1438/framecraft.git
+cd framecraft
 npm ci
 uv sync --frozen
 npm run setup
@@ -18,6 +20,8 @@ npm test
 
 setup 安装本仓库专用的 Playwright 浏览器，不要求预先创建视频。基础 HyperFrames 渲染使用锁定的 npm 包，无需初始化上游源码子模块。安装依赖与浏览器需要网络。
 
+浏览器下载进度由锁定的 Python Playwright 输出；长时间停滞时取消并重试 `npm run setup`，不要改用 npx 安装另一版本。安装目标与排查方法见 [环境说明](docs/ENVIRONMENT.md)。
+
 ## 第一个本地示例
 
 ```powershell
@@ -26,7 +30,7 @@ npm run render -- --video demo --offline --quality delivery
 npm run preview -- --video demo --offline
 ```
 
-示例从 templates/explainer 创建，使用程序配乐和本地字体，无需在线配音。它是可运行的文字解说起点，正式镜头和内容由你设计。新建工程默认放在本地 videos 目录，该目录不进入公开 Git 历史。
+示例从 templates/explainer 创建，使用程序配乐和本地字体，无需在线配音。它是可运行的文字解说起点，正式镜头和内容由你设计。新建工程自带 README 修改说明，默认放在本地 videos 目录，该目录不进入公开 Git 历史。
 
 带旁白时不加 --no-narration，首次构建通过 edge-tts 联网合成；匹配的配音缓存可离线重用。改稿后失效缓存会拒绝离线出片。
 

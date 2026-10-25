@@ -9,7 +9,7 @@
   "audio_channels": 2,
   "full_decode": "passed",
   "human_listening": "not performed",
-  "visual_review": "Inspected current final-MP4 contact sheet; portrait letterboxing is intentional, display text is retained and speech override is not rendered. Not a full playback review.",
+  "visual_review": "Inspected final-MP4 contact sheet from clean single-branch clone; portrait framing and display text checked. Not a full playback review.",
   "check": "passed",
   "test": "portrait template, mixed string/structured lines, no online narration",
   "delivery_prepared": true,
@@ -30,16 +30,27 @@
   "motion_check": "not enabled",
   "production_code_sha256": {
     "src/framecraft/__init__.py": "72abc6b153043511ba21be8662309eefd38cd6d3bf8178cbd673e2f60bd5c567",
-    "src/framecraft/audio.py": "bcc77097676e696ca6cc072bb4d8293eb5d77080df4dcddac36f29d81b3c36b7",
-    "src/framecraft/cli.py": "eecaca359924a2105b597c1ca87da0a0bd139da4c5aaaed5b404c1d4cfecafd9",
+    "src/framecraft/audio.py": "ff2b849c1d5baaecac6cafd6b9424440d80cae0fdde896aed9f5e7e59ff1e4c4",
+    "src/framecraft/cli.py": "cc843f962e67c915e00ed41b16ba5c47dd9cc2c6b1137e90f4d1f06d1f47682f",
     "src/framecraft/composition.py": "017b91f5d47dfe97b0ec153b46b93229261ebd2d2536c0c535712f9fb18c231a",
     "src/framecraft/environment.py": "ca871cebd39dd58e6dee7f847e60f2f89efd8c7a78305d3177f1b4d147352860",
     "src/framecraft/pipeline.py": "dac5434a5cc3d4f11b106a7e6eb5eeec5cfe10af58d78f74b70bf96c504163df",
-    "src/framecraft/project.py": "522653b8f0742b1f9de6e729e7bc3f45b3e6a3ddaf7a672d5d67f00ae450d16f",
+    "src/framecraft/project.py": "b7ebea6c293b3a41cd866369837e27c9f8867a2ef11b0de7b324e513750b4151",
     "src/framecraft/toolkits.py": "d9471ca7594d7c54b07cae71e51baf4c2c76e0ae10603e62877557f197109c75"
   },
-  "package_lock_sha256": "c146e1bfab492aee6fc2e8d87ae73c61839b28098cbcda9cfdb1e73bdb000c52",
+  "package_lock_sha256": "ae5166a06026805256f31c43409bde17278ad91fe8b4f4ac37288a66c60dda67",
   "uv_lock_sha256": "2a33d577ad7ab95d2375ab464997661110d9d9ce994c0a8523201851b96501b5",
-  "tested_at": "2026-10-25T09:41:37.334238+00:00",
-  "full_playback_review": "not performed"
+  "tested_at": "2026-10-25T14:35:07.068213+00:00",
+  "full_playback_review": "not performed",
+  "validation_context": {
+    "source_commit": "aee112b31dd27533cc2f018f52afc57467d11a60",
+    "platform": "Windows",
+    "clone": "no-local, single-branch main, no-tags",
+    "installation": "npm ci, uv sync --frozen, npm run setup, npm run doctor",
+    "personal_assets": "not present",
+    "upstream_source_checkouts": "not initialized",
+    "regression_tests": 37,
+    "shared_entries": 56,
+    "default_smoke_worktree": "clean"
+  }
 }

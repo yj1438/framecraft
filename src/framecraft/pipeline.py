@@ -186,6 +186,7 @@ def package(project):
         raise RuntimeError('Captions changed since render; render again before delivery')
     copy = publishing_files(project)
     script = load(project.directory/'script.json')
+    from .audio import display_text
     expected = {project.output.name, 'script.txt', 'captions.srt', 'title.txt', 'description.txt',
                 *(p.name for p in copy['covers'].values())}
     if captions != project.output.parent/'captions.srt':
@@ -198,7 +199,7 @@ def package(project):
     with tempfile.TemporaryDirectory(prefix='delivery-', dir=work) as temporary:
         stage = Path(temporary)
         path = stage/'script.txt'
-        path.write_text('\n'.join(script['lines'])+'\n', encoding='utf-8')
+        path.write_text('\n'.join(display_text(line) for line in script['lines'])+'\n', encoding='utf-8')
         path.replace(project.output.parent/path.name)
     files = [project.output.parent/name for name in sorted(expected)]
     hashes = {}

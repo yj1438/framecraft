@@ -38,6 +38,14 @@
 
 `package` 直接检查out中的文案与两张PNG/JPEG/WebP封面；每个比例必须且只能有一个文件，文件名为cover-4x3或cover-16x9加实际扩展名，真实尺寸须精确符合比例。成功后由script.json导出script.txt，并在 `qa/delivery.json` 记录7个文件的SHA-256和文案字符数；不复制另一套发布文件。只改标题、简介或封面后重新运行package即可，前提是生产记录仍有效。字幕哈希单独记录，渲染后改动字幕会拒绝交付。out中若仍有raw、ZIP或其他多余文件，会明确报错。
 
+script.json的lines必须是非空列表，兼容字符串与结构化句子，例如：
+
+```json
+["普通句子。", {"text":"一行命令。","say":"一航命令。"}, {"text":"默认读原文。"}]
+```
+
+对象必须提供非空字符串text，say可省略；提供say时必须是非空字符串，不接受null或空白。字幕、timeline与script.txt使用text，只有TTS与配音缓存签名使用实际say文本。say省略时沿用text，与旧字符串输入兼容。显式say不变时修改text可以复用MP3；修改say或未覆盖时修改text会使声音缓存失效，离线模式须拒绝旧缓存。显示文字变化仍须重建字幕和成片。
+
 build hook 是受信任的本地 Python 文件，接受 `--offline`，在工程目录运行，并继承项目 src/Python 环境。它必须生成 timeline.json、entry、所需媒体和字幕；时间轴包含 duration、fps、cues，每条 cue 包含 text/start/end。
 
 路径字段必须位于工程内，不能逃逸到其他工程。共享 HTML 资源若需要引用仓库内部其他位置，检查阶段仍会限制在仓库内；交付前应使素材随工程保存。

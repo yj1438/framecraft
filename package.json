@@ -19,7 +19,8 @@
     "verify": "uv run --frozen python -B scripts/framecraft.py verify",
     "package": "uv run --frozen python -B scripts/framecraft.py package",
     "toolkits": "uv run --frozen python -B scripts/framecraft.py toolkits",
-    "public:check": "uv run --frozen python -B scripts/check_public.py"
+    "public:check": "uv run --frozen python -B scripts/check_public.py",
+    "framework:check": "uv run --frozen python -B scripts/check_framework.py"
   },
   "dependencies": {
     "hyperframes": "0.8.170"

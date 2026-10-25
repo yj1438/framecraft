@@ -7,6 +7,21 @@ def signature(text, config):
  payload={k:config[k] for k in ('voice','rate','pitch')};payload['text']=text
  return hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
+def display_text(line):
+ """Return exact caption/export text for a legacy string or a structured line."""
+ value=line.get('text') if isinstance(line,dict) else line
+ if not isinstance(value,str) or not value.strip():
+  raise ValueError('Narration lines require nonempty display text (string or text field)')
+ return value
+
+def say_text(line):
+ """Return spoken text; only an omitted say field falls back to display text."""
+ text=display_text(line)
+ value=line.get('say',text) if isinstance(line,dict) else text
+ if not isinstance(value,str) or not value.strip():
+  raise ValueError('Narration say must be a nonempty string when provided')
+ return value
+
 def cache_valid(path, entry, expected):
  return path.is_file() and entry.get('signature')==expected and entry.get('sha256')==hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -19,8 +34,10 @@ async def produce(root, offline=False):
   raise ValueError('Audio timing requires a positive integer profile')
  if not config.get('narration',True) and (not isinstance(config.get('scene_duration',3),(int,float)) or not math.isfinite(config.get('scene_duration',3)) or config.get('scene_duration',3)<=0):
   raise ValueError('Silent scene duration must be positive and finite')
- if not lines or any(not isinstance(t,str) or not t.strip() for t in lines):
-  raise ValueError('Narration lines must be nonempty text')
+ if not isinstance(lines,list) or not lines:
+  raise ValueError('Narration lines must be a nonempty list')
+ displays=[display_text(line) for line in lines]
+ says=[say_text(line) for line in lines]
  if any(not isinstance(config[k],(int,float)) or not math.isfinite(config[k]) or config[k]<0 for k in ('lead','gap','tail')):
   raise ValueError('lead/gap/tail must be finite nonnegative numbers')
  A.mkdir(exist_ok=True)
@@ -47,14 +64,14 @@ async def produce(root, offline=False):
   return dest
  # Resolve cache misses before modifying any derived audio or timeline.
  if offline and config.get('narration',True):
-  for i,text in enumerate(lines):
+  for i,text in enumerate(says):
    dest=A/f'voice-{i+1:02}.mp3'
    if not cache_valid(dest,cache.get(dest.name,{}),signature(text,config)):
     raise RuntimeError(f'{dest.name}: offline cache does not match script.json')
- paths=await asyncio.gather(*(one(i,t) for i,t in enumerate(lines))) if config.get('narration',True) else [None]*len(lines)
+ paths=await asyncio.gather(*(one(i,t) for i,t in enumerate(says))) if config.get('narration',True) else [None]*len(lines)
  cache_path.write_text(json.dumps(cache,indent=2)+'\n',encoding='utf-8')
  sr=48000; lead=config['lead']; gap=config['gap']; at=lead; cues=[]; chunks=[]
- for i,(path,text) in enumerate(zip(paths,lines)):
+ for i,(path,text) in enumerate(zip(paths,displays)):
   if path is None:
    audio=np.zeros(int(config.get('scene_duration',3)*sr))
   else:

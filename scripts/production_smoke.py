@@ -13,7 +13,7 @@ from framecraft.pipeline import render,package,run
 with tempfile.TemporaryDirectory(prefix='production-smoke-',dir=ROOT/'.cache') as temporary:
     project=create('template-smoke','生产模板验证',portrait=True,narration=False,destination=Path(temporary)/'film')
     config=load(project.directory/'script.json');config['scene_duration']=.8
-    config['lines']=['独立工程。','竖屏画幅。','可以重建。','四句内容。']
+    config['lines']=['独立工程。',{'text':'竖屏画幅。','say':'仅用于测试的发音覆盖。'},'可以重建。','四句内容。']
     save(project.directory/'script.json',config)
     try:
         render(project,offline=True)
@@ -33,12 +33,14 @@ with tempfile.TemporaryDirectory(prefix='production-smoke-',dir=ROOT/'.cache') a
     assert set(load(project.qa/'delivery.json')['files_sha256']) == expected
     assert (project.directory/'.cache/render'/f'{project.id}-raw.mp4').is_file()
     assert not (project.directory/'publishing').exists()
+    assert (output/'script.txt').read_text(encoding='utf-8') == '独立工程。\n竖屏画幅。\n可以重建。\n四句内容。\n'
+    assert '仅用于测试的发音覆盖' not in (output/'captions.srt').read_text(encoding='utf-8')
     shutil.copyfile(project.qa/'final-contact-sheet.jpg', ROOT/'.cache/production-smoke-contact.jpg')
     result=load(project.qa/'verification.json')
     check=load(project.qa/'check.json')
     assert check.get('ok') is True and check.get('browserSkipped') is False
     production=load(project.qa/'production.json')
-    result.update(test='portrait template, four lines, no online narration',delivery_prepared=True,
+    result.update(test='portrait template, mixed string/structured lines, no online narration',delivery_prepared=True,
                   delivery_files=sorted(expected),cover_design='solid-color test fixtures; not visually reviewed',
                   browser_check={'ok':check['ok'],'browserSkipped':check['browserSkipped']},
                   motion_check='not enabled',

@@ -103,6 +103,15 @@ class PublishingTest(unittest.TestCase):
             package(self.project)
         self.assertEqual({p.name:p.read_bytes() for p in self.root.iterdir()}, before)
 
+    def test_script_exports_display_text_without_pronunciation_substitutions(self):
+        script = load(self.project.directory/'script.json')
+        script['lines'] = ['普通文字。', {'text':'一行命令。', 'say':'一航命令。'}, {'text':'没有发音覆盖。'}]
+        save(self.project.directory/'script.json', script)
+        self.prepare_package()
+        package(self.project)
+        self.assertEqual((self.root/'script.txt').read_text(encoding='utf-8'),
+                         '普通文字。\n一行命令。\n没有发音覆盖。\n')
+
     def test_edited_subtitles_are_rejected(self):
         self.prepare_package()
         (self.root/'captions.srt').write_text('stale edited captions', encoding='utf-8')

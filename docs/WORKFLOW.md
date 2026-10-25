@@ -4,7 +4,7 @@
 
 ## 开始制作
 
-同时维护公开框架与个人作品时，日常视频在codex/personal对应的工作区继续，通用代码和制作方法在main维护；先用git worktree list确认位置。main向个人分支只同步经审查的通用增量提交，具体步骤见 `docs/PUBLISHING.md`，不合并独立的初始化根提交。
+同时维护公开框架与个人作品时，日常视频在codex/personal对应的工作区继续，通用代码和制作方法在main维护；先用git worktree list确认位置。共享框架保持一致，个人配置和作品分开保留。main向个人分支同步经审查的通用增量后，必须运行npm run framework:check -- --against main确认基线，具体步骤见 `docs/PUBLISHING.md`，不整体合并独立的初始化根提交。
 
 1. 明确主题、受众、核心内容、画幅、时长、声音和发布渠道；单独做方案或局部修改时按用户范围执行。
 2. 新片运行 `npm run new -- --video product-intro --title "产品介绍"`；已有视频先读该工程README，继续工作再读 `docs/requirements/todo.md`，不重新创建工程。新片brief自动保存到工程的 `docs/<创建日期>-brief.md`。

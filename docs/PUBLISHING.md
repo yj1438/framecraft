@@ -61,7 +61,7 @@ npm run public:check
 
 制作链变更还需要实际出片smoke，见 `docs/QUALITY.md`。public:check检查当前索引与main可达历史中的公开文件范围、凭据文件名、明显token格式和大文件；它不是全面的内容或安全审计。首次导出不得以删除当前文件代替排除旧历史。
 
-public:check只在main公开工作区运行；个人分支包含合法的个人作品与旧历史，不用它判断个人库是否合格。个人同步验收用framework:check，该检查不会要求删除个人内容。
+public:check只在main公开工作区运行；个人分支包含合法的个人作品与旧历史，不用它判断个人库是否合格。它会扫描指定文本扩展名中不超过10MiB的文件，超过上限的blob直接拒绝；未命中规则不等于不存在其他形式的隐私或凭证。个人同步验收用framework:check，该检查不会要求删除个人内容。
 
 ## 推送边界
 
@@ -70,7 +70,11 @@ public:check只在main公开工作区运行；个人分支包含合法的个人�
 添加远程仓库、公开发布或上传产物需用户明确要求。需要推送时只选择main：
 
 ```text
-git push --no-follow-tags origin main:main
+git push --no-follow-tags --recurse-submodules=no origin main:main
 ```
 
 这是操作示例，不会自动执行。不要使用--all、--mirror或--tags推送本地生产分支与历史引用；不要推送个人分支。公开main的自有代码与文档采用MIT，自带字体和上游工具仍遵守各自许可，个人作品的许可另行决定。package.json中的private用于避免误发npm包，不妨碍将Git分支公开。
+
+同一仓库的worktree共享Git引用。本地个人分支及refs/codex等会话恢复引用可能包含个人快照，它们不属于main可达历史；不为发布而删除这些引用。--all会推送个人分支，--mirror还可能推送会话引用。推送前检查远程URL和推送配置，再用上述明确refspec加--dry-run确认目标只有main；实际推送同样禁用自动跟随标签和递归推送子模块。无需上传或打包整个工作目录及.git目录。
+
+如需进一步隔离发布操作，可用git clone --no-local --single-branch --no-tags --branch main创建临时副本，确认只有公开main及其远程跟踪引用，再配置经过授权的GitHub远程。它是可选的发布手段，不是日常制作或维护前提。

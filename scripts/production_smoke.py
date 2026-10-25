@@ -1,5 +1,5 @@
 """Integration smoke test in .cache; never overwrites a production project."""
-import json
+import argparse
 import shutil
 import sys
 import tempfile
@@ -9,6 +9,13 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from framecraft.project import create,load,save
 from framecraft.pipeline import render,package,run
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--record-evidence',action='store_true',
+                    help='Explicitly replace the tracked public smoke evidence')
+args=parser.parse_args()
+report=ROOT/'docs/evidence'/('production-smoke.json' if args.record_evidence else 'production-smoke.local.json')
+(ROOT/'.cache').mkdir(parents=True,exist_ok=True)
 
 with tempfile.TemporaryDirectory(prefix='production-smoke-',dir=ROOT/'.cache') as temporary:
     project=create('template-smoke','生产模板验证',portrait=True,narration=False,destination=Path(temporary)/'film')
@@ -48,5 +55,5 @@ with tempfile.TemporaryDirectory(prefix='production-smoke-',dir=ROOT/'.cache') a
                   package_lock_sha256=production['package_lock_sha256'],
                   uv_lock_sha256=production['uv_lock_sha256'],
                   tested_at=datetime.now(timezone.utc).isoformat())
-    save(ROOT/'docs/evidence/production-smoke.json',result)
-print('Production template smoke test passed.')
+    save(report,result)
+print('Production template smoke test passed. Evidence:',report.name)

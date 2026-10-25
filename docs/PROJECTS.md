@@ -30,7 +30,7 @@
 | `qa/` | check、元数据、解码、抽帧、响度、production.json |
 | `.cache/` | raw/pending视频等中间文件，不参与交付 |
 
-本节工程文件名相对于当前视频工程。`npm run new` 将brief落位为工程 `docs/<创建日期>-brief.md`。最终文件名及验收标准见 `.agents/skills/framecraft-video/SKILL.md`；`package` 保留命令名，行为是验证并整理交付文件，不生成ZIP。
+本节工程文件名相对于当前视频工程。`npm run new` 生成包含工程标题、ID、修改入口与根目录执行命令的README，并将brief落位为工程 `docs/<创建日期>-brief.md`。最终文件名及验收标准见 `.agents/skills/framecraft-video/SKILL.md`；`package` 保留命令名，行为是验证并整理交付文件，不生成ZIP。
 
 标题、简介和双封面直接维护在out，不设publishing目录或current.json，不在别处另存一份最终素材。历史版本由Git保留；提示词、工具、来源及必要的生成原图记录在qa，常用记录文件为可选的 `qa/publication.json`。
 

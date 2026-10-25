@@ -1,6 +1,6 @@
 # 检查、测试与交付证据
 
-`npm test` 运行本地回归；不调用在线 TTS。`uv run --frozen python -B scripts/production_smoke.py` 在 .cache 临时工程创建四句竖屏原生视频，跑完整构建、检查、渲染、解码和7文件交付整理，结果写入 docs/evidence/production-smoke.json，不替换正式样片。
+`npm test` 运行本地回归；不调用在线 TTS。`uv run --frozen python -B scripts/production_smoke.py` 在 .cache 临时工程创建四句竖屏原生视频，跑完整构建、检查、渲染、解码和7文件交付整理，默认结果写入已忽略的 docs/evidence/production-smoke.local.json，不修改受跟踪的公共证据或正式样片。维护者需要更新公共验证记录时，显式追加 --record-evidence；确认记录不含私人信息后再提交。抽帧仍保留在 .cache/production-smoke-contact.jpg，观看与试听按实际执行另记。
 
 | 层次 | 证据 | 边界 |
 |---|---|---|

@@ -43,6 +43,25 @@ class PublicGuardTest(unittest.TestCase):
     def test_clean_public_root_passes(self):
         self.assertEqual(self.check()[0], 0)
 
+    def test_large_text_token_is_rejected_in_index_and_deleted_history(self):
+        document = self.root/'docs/large.txt'
+        document.parent.mkdir()
+        # Deliberately synthetic; never print the matching value.
+        token = 'ghp_'+'A'*36
+        document.write_text('x'*(3*1024*1024)+'\n'+token, encoding='utf-8')
+        self.git('add', 'docs/large.txt')
+        result, output = self.check()
+        self.assertEqual(result, 1)
+        self.assertIn('Possible token/private key', output)
+        self.assertNotIn(token, output)
+        self.commit('Large text containing a synthetic credential')
+        document.unlink()
+        self.commit('Delete the unsafe text')
+        result, output = self.check()
+        self.assertEqual(result, 1)
+        self.assertIn('Possible token/private key', output)
+        self.assertNotIn(token, output)
+
     def test_deleted_personal_content_is_still_rejected_from_history(self):
         video = self.root/'videos/personal/script.json'
         video.parent.mkdir(parents=True)

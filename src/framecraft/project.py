@@ -98,8 +98,9 @@ def create(slug, title, portrait=False, narration=True, destination=None):
         raise ValueError('Refuse to overwrite an existing video directory')
     shutil.copytree(ROOT / 'templates/explainer', destination)
     brief = destination / 'docs' / 'brief.md'
+    brief_name = f'{date.today().isoformat()}-brief.md'
     if brief.is_file():
-        brief.replace(destination / 'docs' / f'{date.today().isoformat()}-brief.md')
+        brief.replace(destination / 'docs' / brief_name)
     config = load(destination / 'project.json')
     config.update(id=slug, title=title)
     if portrait:
@@ -109,4 +110,9 @@ def create(slug, title, portrait=False, narration=True, destination=None):
     script = load(destination / 'script.json')
     script.update(title=title, narration=narration, **config['profile'])
     save(destination / 'script.json', script)
+    readme = destination / 'README.md'
+    text = readme.read_text(encoding='utf-8')
+    for key, value in (('title', title), ('video_id', slug), ('brief_file', brief_name)):
+        text = text.replace('{{'+key+'}}', value)
+    readme.write_text(text, encoding='utf-8')
     return Project.read(destination)

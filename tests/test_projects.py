@@ -18,6 +18,11 @@ class ProjectsTest(unittest.TestCase):
             self.assertEqual(script['width'],720)
             self.assertTrue((project.directory/'docs'/f'{date.today().isoformat()}-brief.md').is_file())
             self.assertFalse((project.directory/'docs/brief.md').exists())
+            readme = (project.directory/'README.md').read_text(encoding='utf-8')
+            self.assertIn('# 测试短片', readme)
+            self.assertIn('--video sample-film', readme)
+            self.assertIn(f'videos/sample-film/docs/{date.today().isoformat()}-brief.md', readme)
+            self.assertNotIn('{{', readme)
             with self.assertRaises(ValueError):create('sample-film','覆盖',destination=project.directory)
 
     def test_portable_slug_and_output_paths_cannot_escape(self):

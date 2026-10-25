@@ -31,8 +31,11 @@ def main():
             print('Created:',project.directory);return
         if args.action=='setup':
             prepare_local_compatibility()
+            print('Installing project Chromium and headless shell in .cache/ms-playwright; downloads need network access.',flush=True)
+            print('Download progress is provided by Playwright. If it stalls, cancel and rerun npm run setup; do not switch to npx playwright.',flush=True)
             pipeline.run([sys.executable,'-m','playwright','install','chromium'])
             doctor(find(args.video).config['toolkits'] if args.video else ())
+            print('Setup complete; project browser and required tools verified.',flush=True)
             return
         if args.action=='doctor':
             doctor(find(args.video).config['toolkits'] if args.video else ())

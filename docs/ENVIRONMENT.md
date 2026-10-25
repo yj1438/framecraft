@@ -11,6 +11,8 @@ npm run doctor
 
 setup与不带--video的doctor不依赖任何视频工程。doctor --video可额外检查所选工程的专项工具。基础HyperFrames渲染使用package-lock锁定的npm运行包，上游源码子模块不是基础安装前提。
 
+setup通过锁定的Python Playwright安装Chromium和headless shell，安装前会提示下载目标，子进程进度直接输出，结束后执行doctor。下载需要网络；长时间无进度时可以取消并重新运行npm run setup。不改用npx playwright或直接安装到用户全局浏览器缓存，否则版本或路径可能与本项目不一致。提示不代表下载已经成功，只有最终环境检查通过才表示setup完成。
+
 | 依赖 | 管理方式 |
 |---|---|
 | HyperFrames CLI 0.8.170 | package-lock.json，根node_modules |

@@ -11,6 +11,7 @@ ROOT_FILES = {'.gitattributes', '.gitignore', '.gitmodules', '.ignore', '.python
 DIRECTORIES = {'.agents', '.github', 'docs', 'scripts', 'src', 'templates', 'tests', 'toolkits'}
 TEXT = {'.py', '.js', '.md', '.txt', '.json', '.toml', '.lock', '.yml', '.yaml', '.html', '.sh'}
 TOKEN = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
+MAX_BLOB_BYTES = 10*1024*1024
 
 
 def git(*args):
@@ -38,9 +39,9 @@ def main():
         if path.startswith('toolkits/') and path != 'toolkits/registry.json':
             if path not in modules or mode != '160000':
                 errors.add('Toolkits must remain submodule pointers: '+path)
-        if size > 10*1024*1024:
+        if size > MAX_BLOB_BYTES:
             errors.add('Large public Git blob (>10 MiB): '+path)
-        if mode != '160000' and Path(path).suffix.lower() in TEXT and size <= 2*1024*1024:
+        if mode != '160000' and Path(path).suffix.lower() in TEXT and size <= MAX_BLOB_BYTES:
             blobs[oid] = path
 
     rows = git('ls-files', '--stage', '-z').decode('utf-8').split('\0')

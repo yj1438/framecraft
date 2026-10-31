@@ -36,6 +36,8 @@
 
 一支视频的 `out/` 只放7个直接交付文件：成片 `<id>.mp4`、文稿 `script.txt`、字幕 `captions.srt`、标题 `title.txt`、简介 `description.txt`、4:3与16:9两张封面。标题、简介与封面直接维护out中的最终文件，不设publishing目录或重复副本；生成记录与技术证据在 `qa/`，渲染中间文件在工程 `.cache/`。`package` 负责验证并整理这些文件，不生成ZIP。交付标准见skill的"最终交付物"。
 
+完整发布素材默认还包括1至8个标签（关键字），每个不超过5个Unicode字符，英文、数字、标点和空格均逐字符计数。标签记录在工程 `qa/publication.json` 的tags数组，交付时直接给出可复制文本，不增加out文件；由agent核对相关性、去重、数量和长度，现有package不校验标签。
+
 ## 项目边界
 
 main维护可公开的通用框架，个人视频在本地videos中继续并默认忽略。新工程由模板生成，不复制作者作品作为运行前提。公开范围和分支操作见 `docs/PUBLISHING.md`。六个三方项目按需初始化并直接使用toolkits下的Git submodule，不建立另一套源码缓存，不全局安装六个skill；基础渲染使用锁定的HyperFrames npm包，源码子模块按需读取。由当前任务选整片总控和专项工具，不把六套流程同时套进一支片。

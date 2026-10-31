@@ -36,6 +36,8 @@
 
 `title.txt`、`description.txt` 必须为非空UTF-8文本，默认最多20/100个Unicode字符（含空格、数字、标点；忽略文件首尾空白）。用户明确要求其他字数时，可在 `qa/publication.json` 写入 `{"limits":{"title":30,"introduction":150}}`。
 
+完整发布素材还包括标签（关键字），默认1至8个、每个不超过5个Unicode字符（英文、数字、标点、空格均逐字符计数）。保存到 `qa/publication.json` 的 `tags` 字符串数组，例如 `{"tags":["技术分享","动画制作"]}`，与已有生成记录字段共存；不在out新增文件。agent负责检查相关性、去重、数量和每项长度，并在交付时给出可复制标签；现有package不校验此字段。旧工程不因缺tags而被package拒绝，后续补做发布素材时再按规范补齐；只改标签无需重渲染。
+
 `package` 直接检查out中的文案与两张PNG/JPEG/WebP封面；每个比例必须且只能有一个文件，文件名为cover-4x3或cover-16x9加实际扩展名，真实尺寸须精确符合比例。成功后由script.json导出script.txt，并在 `qa/delivery.json` 记录7个文件的SHA-256和文案字符数；不复制另一套发布文件。只改标题、简介或封面后重新运行package即可，前提是生产记录仍有效。字幕哈希单独记录，渲染后改动字幕会拒绝交付。out中若仍有raw、ZIP或其他多余文件，会明确报错。
 
 script.json的lines必须是非空列表，兼容字符串与结构化句子，例如：

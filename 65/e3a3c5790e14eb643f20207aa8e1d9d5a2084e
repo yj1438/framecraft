@@ -1,0 +1,25 @@
+docs/QUALITY.md
+  s_0708f174750d0c::t_0f14e8440a3a73 14
+src/framecraft/pipeline.py
+  s_0708f174750d0c::t_0f14e8440a3a73 125-126
+scripts/production_smoke.py
+  s_0708f174750d0c::t_0f14e8440a3a73 47-48
+docs/requirements/2026-11-04-exact-output-duration.md
+  s_0708f174750d0c::t_0f14e8440a3a73 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "65e3a3c5790e14eb643f20207aa8e1d9d5a2084e",
+  "prompts": {},
+  "sessions": {
+    "s_0708f174750d0c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a0c8-4f6b-77f3-a423-6669ce7a0f0a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "沐瑜 <yj138290@antfin.com>"
+    }
+  }
+}

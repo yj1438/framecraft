@@ -44,6 +44,8 @@ with tempfile.TemporaryDirectory(prefix='production-smoke-',dir=ROOT/'.cache') a
     assert '仅用于测试的发音覆盖' not in (output/'captions.srt').read_text(encoding='utf-8')
     shutil.copyfile(project.qa/'final-contact-sheet.jpg', ROOT/'.cache/production-smoke-contact.jpg')
     result=load(project.qa/'verification.json')
+    timeline=load(project.directory/'timeline.json')
+    assert abs(result['duration']-timeline['duration']) <= 1/timeline['fps'], 'Encoded output exceeds its timeline by more than one frame'
     check=load(project.qa/'check.json')
     assert check.get('ok') is True and check.get('browserSkipped') is False
     production=load(project.qa/'production.json')

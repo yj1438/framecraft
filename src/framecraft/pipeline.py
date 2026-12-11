@@ -122,7 +122,8 @@ def render(project,offline=False,quality='draft'):
     raw = work/(output.stem+'-raw.mp4')
     run(['node',HF,'render','--fps',str(project.config['profile']['fps']),'--quality',quality,'--output',raw],cwd=project.directory,log=project.qa/'render.log')
     pending = work/(output.stem+'.pending.mp4')
-    run(['ffmpeg','-v','error','-y','-i',raw,'-map','0:v:0','-map','0:a:0','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000','-ac','2','-c:a','aac','-b:a','192k','-movflags','+faststart',pending],log=project.qa/'audio-final.log')
+    duration = load(project.directory/'timeline.json')['duration']
+    run(['ffmpeg','-v','error','-y','-i',raw,'-map','0:v:0','-map','0:a:0','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000','-ac','2','-c:a','aac','-b:a','192k','-t',str(duration),'-movflags','+faststart',pending],log=project.qa/'audio-final.log')
     report = verify(project,pending)
     report['check'] = 'passed'
     save(project.qa/'verification.json',report)
